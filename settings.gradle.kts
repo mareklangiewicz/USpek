@@ -16,7 +16,6 @@ pluginManagement {
     gradlePluginPortal()
     google()
     mavenCentral()
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
   }
 
   // Opt-in through the environment, so this region is identical in every project and no flag has
