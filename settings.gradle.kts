@@ -32,7 +32,7 @@ pluginManagement {
 }
 
 plugins {
-  id("pl.mareklangiewicz.deps.settings") version "0.4.75" // https://plugins.gradle.org/search?term=mareklangiewicz
+  id("pl.mareklangiewicz.deps.settings") version "0.4.78" // https://plugins.gradle.org/search?term=mareklangiewicz
   id("com.gradle.develocity") version "4.6.2" // https://docs.gradle.com/develocity/gradle-plugin/
 }
 
@@ -63,7 +63,7 @@ gradle.extLib = lib(
     name = "USpek",
     description = "Micro tool for testing with syntax similar to Spek, but shorter.",
     githubUrl = "https://github.com/mareklangiewicz/USpek",
-    version = Ver(0, 0, 46),
+    version = providers.gradleProperty("karCheckVersion").orNull?.let { Ver(it) } ?: Ver(0, 0, 46),
     // https://central.sonatype.com/artifact/pl.mareklangiewicz/uspek/versions
     // https://github.com/mareklangiewicz/USpek/releases
   ),

@@ -1,0 +1,12 @@
+// Mirror release intent, including any accidental opt-in by a test-only project.
+// Only the KarCheck repository's tasks are invoked.
+gradle.afterProject { project ->
+    if (!project.pluginManager.hasPlugin('maven-publish')) return
+    def repositories = project.publishing.repositories
+    if (repositories.any { it.name.equalsIgnoreCase('MavenCentral') }) {
+        repositories.maven {
+            name = 'KarCheck'
+            url = project.uri(project.providers.gradleProperty('karCheckRepo').get())
+        }
+    }
+}

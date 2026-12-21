@@ -1,0 +1,29 @@
+// Check registration after all plugins have configured their publications, without running publish tasks.
+gradle.projectsEvaluated {
+    if (gradle.parent != null) return // Ignore included builds such as a local DepsKt.
+    def root = gradle.rootProject
+    def kmp = ['jvm', 'kotlinMultiplatform']
+    def expected = [
+        ':uspek': kmp, ':uspekx': kmp, ':uspekx-junit4': kmp, ':uspekx-junit5': kmp,
+        ':ktandrosample': [], ':ktjsreactsample': [], ':ktjunit4sample': [],
+        ':ktjunit5sample': [], ':ktlinuxsample': [], ':ktmultisample': [],
+    ]
+    assert root.name == 'USpek'
+    assert root.subprojects*.path.toSet() == expected.keySet()
+
+    root.subprojects.each { p ->
+        def names = expected[p.path]
+        def published = !names.isEmpty()
+        def publishing = p.extensions.findByName('publishing')
+        def tasks = p.tasks.names
+        println "Checking ${p.path}: expected publications=$names central=$published"
+        assert p.pluginManager.hasPlugin('maven-publish') == published
+        assert (publishing != null) == published
+        assert tasks.contains('publishToMavenLocal') == published
+        assert tasks.contains('publishToMavenCentral') == published
+        if (published) {
+            assert publishing.publications.names == names.toSet()
+            assert publishing.repositories.names.any { it.equalsIgnoreCase('MavenCentral') } == published
+        }
+    }
+}

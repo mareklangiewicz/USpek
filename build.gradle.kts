@@ -19,7 +19,6 @@ plugins {
 
   plug(plugs.AndroKmp) apply false
   plug(plugs.AndroApp) apply false
-  plug(plugs.VannikPublish) apply false
 }
 
 // endregion [[Full Root Build Imports and Plugs]]
