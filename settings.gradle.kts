@@ -63,7 +63,7 @@ gradle.extLib = lib(
     name = "USpek",
     description = "Micro tool for testing with syntax similar to Spek, but shorter.",
     githubUrl = "https://github.com/mareklangiewicz/USpek",
-    version = providers.gradleProperty("karCheckVersion").orNull?.let { Ver(it) } ?: Ver(0, 0, 46),
+    version = providers.gradleProperty("karCheckVersion").orNull?.let { Ver(it) } ?: Ver(0, 0, 47),
     // https://central.sonatype.com/artifact/pl.mareklangiewicz/uspek/versions
     // https://github.com/mareklangiewicz/USpek/releases
   ),
